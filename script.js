@@ -37,7 +37,7 @@ if (navToggle && navLinks) {
 
   // Close on link click
   navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeNav);
+    link.addEventListener('click', () => { if (navLinks.classList.contains('open')) closeNav(); });
   });
 
   // Close on Escape
@@ -66,108 +66,103 @@ if (navToggle && navLinks) {
   });
 }
 
+matchMedia('(max-width: 960px)').addEventListener('change', () => {
+  if (navLinks.classList.contains('open')) closeNav();
+});
+
 // ===== ACTIVE NAV LINK =====
 (function () {
   const page = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.nav-links a').forEach(a => {
     const href = a.getAttribute('href');
-    if (href === page || (page === '' && href === 'index.html')) {
+    if (!a.hash && (a.pathname === location.pathname || (page === 'index.html' && href === '/'))) {
       a.classList.add('active');
     }
   });
 })();
 
-// ===== QUOTE FORM SUBMISSION =====
-// Replace the URL below with your Formspree endpoint (https://formspree.io) or
-// another form backend. Create a free account at formspree.io, create a form,
-// and paste the endpoint URL here.
-const FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
-const FORM_ENDPOINT_IS_CONFIGURED = !FORM_ENDPOINT.includes('YOUR_FORM_ID');
 
-const quoteForm = document.getElementById('quoteForm');
+// Keep only a broad source and the landing page for the current tab.
+function visitSource() {
+  const ref = document.referrer ? new URL(document.referrer).hostname : '';
+  const profile = new URLSearchParams(location.search).get('utm_campaign') === 'business_profile';
+  const source = profile ? 'Google Business Profile'
+    : /(^|\.)google\.com$/.test(ref) ? 'Google'
+    : /(^|\.)bing\.com$/.test(ref) ? 'Bing'
+    : ref && ref !== location.hostname ? 'Other referral' : 'Direct or unknown';
+  const visit = { source, landing: location.pathname };
+  try {
+    const saved = sessionStorage.getItem('tcVisit');
+    if (saved && !profile && (!ref || ref === location.hostname)) return JSON.parse(saved);
+    sessionStorage.setItem('tcVisit', JSON.stringify(visit));
+  } catch { /* Forms still work when browser storage is blocked. */ }
+  return visit;
+}
+const visit = visitSource();
+
+// Only record page names and actions. Never include customer input.
+function track(event) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event, page: location.pathname });
+}
+document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+  link.addEventListener('click', () => track('phone_click'));
+});
+const quoteForm = document.querySelector('#quoteForm');
 if (quoteForm) {
-  // Clear error state on input
-  quoteForm.querySelectorAll('input, select, textarea').forEach(field => {
-    field.addEventListener('input', () => {
-      field.classList.remove('error');
-      const msg = field.parentElement.querySelector('.form-error-msg');
-      if (msg) msg.remove();
+  const fields = quoteForm.elements;
+  const service = new URLSearchParams(location.search).get('service');
+  if (service && Array.from(fields.serviceType.options).some(o => o.value === service)) {
+    fields.serviceType.value = service;
+  }
+  quoteForm.addEventListener('input', () => track('quote_start'), { once: true });
+  fields.description.addEventListener('input', () => {
+    fields.description.setCustomValidity(fields.description.value.trim() ? '' : 'Describe your project.');
+  });
+  quoteForm.querySelectorAll('.email-draft').forEach(link => {
+    link.addEventListener('click', () => {
+      const body = ['Name: ' + fields.namedItem('name').value, 'Phone: ' + fields.phone.value,
+        'Email: ' + fields.email.value, 'Location: ' + fields.city.value,
+        'Service: ' + fields.serviceType.selectedOptions[0].text, fields.description.value].join('\n');
+      link.href = 'mailto:Kevin@trenchcorellc.com?subject=Estimate%20request&body=' + encodeURIComponent(body);
+      track('quote_email_click');
     });
   });
-
-  quoteForm.addEventListener('submit', async function (e) {
-    e.preventDefault();
-
-    // Client-side validation
-    let isValid = true;
-    this.querySelectorAll('[required]').forEach(field => {
-      const val = field.type === 'checkbox' ? field.checked : field.value.trim();
-      if (!val) {
-        isValid = false;
-        field.classList.add('error');
-        if (!field.parentElement.querySelector('.form-error-msg')) {
-          const msg = document.createElement('span');
-          msg.className = 'form-error-msg';
-          msg.textContent = field.type === 'checkbox'
-            ? 'Please check this box to continue.'
-            : 'This field is required.';
-          field.parentElement.appendChild(msg);
-        }
-      } else if (field.type === 'email' && !field.validity.valid) {
-        isValid = false;
-        field.classList.add('error');
-        if (!field.parentElement.querySelector('.form-error-msg')) {
-          const msg = document.createElement('span');
-          msg.className = 'form-error-msg';
-          msg.textContent = 'Please enter a valid email address.';
-          field.parentElement.appendChild(msg);
-        }
-      }
-    });
-
-    if (!isValid) {
-      const firstError = this.querySelector('.error');
-      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-
-    const btn = this.querySelector('button[type="submit"]');
-    const originalText = btn.textContent;
-    btn.textContent = 'Sending…';
-    btn.disabled = true;
-
+  quoteForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = quoteForm.querySelector('button[type=submit]');
+    if (button.disabled || fields._honey.value) return;
+    const error = quoteForm.querySelector('[role=alert]');
+    error.hidden = true;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
     try {
-      if (!FORM_ENDPOINT_IS_CONFIGURED) {
-        throw new Error('Quote form endpoint is not configured.');
-      }
-
-      const response = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        body: new FormData(this),
-        headers: { 'Accept': 'application/json' }
+      const data = new FormData(quoteForm);
+      if (!data.get('email')) data.delete('email');
+      data.set('page', location.pathname);
+      data.set('source', visit.source);
+      data.set('landing', visit.landing);
+      const endpoint = quoteForm.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+      const response = await fetch(endpoint, {
+        method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: controller.signal
       });
-
-      if (response.ok) {
-        quoteForm.style.display = 'none';
-        const success = document.getElementById('formSuccess');
-        if (success) success.classList.add('visible');
-      } else {
-        throw new Error('Server responded with ' + response.status);
-      }
-    } catch (err) {
-      btn.textContent = originalText;
-      btn.disabled = false;
-      // Show a friendly error at the top of the form
-      let errBanner = quoteForm.querySelector('.form-submit-error');
-      if (!errBanner) {
-        errBanner = document.createElement('p');
-        errBanner.className = 'form-error-msg form-submit-error';
-        errBanner.style.marginBottom = '1rem';
-        quoteForm.querySelector('.form-submit').prepend(errBanner);
-      }
-      errBanner.textContent = FORM_ENDPOINT_IS_CONFIGURED
-        ? 'Something went wrong sending your request. Please call us directly at (303) 974-0317.'
-        : 'Online quote requests are not connected yet. Please call (303) 974-0317 or email Kevin@trenchcorellc.com.';
+      const result = await response.json();
+      if (!response.ok || ![true, 'true'].includes(result.success)) throw new Error('Unconfirmed');
+      quoteForm.hidden = true;
+      const success = document.querySelector('#formSuccess');
+      success.classList.add('visible');
+      success.focus();
+      track('quote_accepted');
+    } catch {
+      error.hidden = false;
+      button.disabled = false;
+      button.textContent = 'Request my estimate';
+      error.scrollIntoView({ block: 'center' });
+      track('quote_error');
+    } finally {
+      clearTimeout(timer);
     }
   });
 }
@@ -177,7 +172,8 @@ const revealEls = document.querySelectorAll(
   '.reveal, .why-item, .process-step, .testimonial-lead, .testimonial-compact, .service-detail-card, .section-intro, .section-header, .cta-banner .container'
 );
 
-if ('IntersectionObserver' in window) {
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('has-reveal');
   const observer = new IntersectionObserver(
     entries => {
       let batchIndex = 0;
@@ -210,14 +206,3 @@ if ('IntersectionObserver' in window) {
     observer.observe(el);
   });
 }
-
-// ===== SMOOTH ANCHOR SCROLL =====
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-});

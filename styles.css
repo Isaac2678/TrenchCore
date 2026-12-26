@@ -326,9 +326,9 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: 0em; }
 
 /* Phone number in nav — subtle secondary action */
 .nav-phone {
-  font-size: 0.7rem !important;
-  font-weight: 400 !important;
-  color: var(--smoke-dim) !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  color: var(--steel-light) !important;
   letter-spacing: 0.04em !important;
   text-transform: none !important;
   transition: color 0.25s !important;
@@ -402,7 +402,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: 0em; }
 .hero-inner {
   flex: 1;
   display: grid;
-  grid-template-columns: 55% 45%;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
   gap: 3rem;
   align-items: center;
   padding-top: clamp(7rem, 14vw, 10rem);
@@ -2089,7 +2089,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: 0em; }
 /* ----------------------------------------
    Scroll Reveal
    ---------------------------------------- */
-.reveal {
+.has-reveal .reveal {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
@@ -2262,7 +2262,9 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: 0em; }
 @media (max-width: 640px) {
   .container { padding: 0 1.25rem; }
 
-  /* — Navigation — */
+}
+
+@media (max-width: 960px) {
   .nav-links {
     position: fixed;
     top: 0; right: 0;
@@ -2343,7 +2345,9 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: 0em; }
     background: oklch(74% 0.19 55 / 0.07);
   }
 
-  /* — Hero — */
+}
+
+@media (max-width: 640px) {
   .hero h1 { line-height: 1; }
 
   /* Push content clear of the fixed nav (nav ≈ 90px, give 55px breathing room) */
@@ -2480,4 +2484,75 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: 0em; }
   .testimonial-lead    { padding: 1.75rem 1.25rem; }
   .testimonial-compact { padding: 1.5rem 1.25rem; }
   .quote-form-wrap     { padding: 1.75rem 1.1rem; }
+}
+
+
+/* Estimate flow and service pages */
+html { scroll-padding-top: 106px; }
+.mobile-actions { display: none; }
+.hero h1 { font-size: clamp(2.65rem, 5.65vw, 5.35rem); text-wrap: balance; }
+.hero-sub, .page-hero p, .quote-form-wrap > p, .form-note,
+.quote-form-wrap .checkbox-label, .form-submit [role="alert"] { color: var(--concrete-mid); }
+.hero-actions { flex-wrap: wrap; }
+.trade h1 { font-size: clamp(2.3rem, 5.3vw, 5rem); max-width: 21ch; text-wrap: balance; }
+.trade .hero-actions { margin-top: 1.8rem; }
+.trade-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: start; }
+.trade-grid h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); }
+.trade-grid .contact-info h2:not(:first-child) { margin-top: 2rem; }
+.trade-grid .contact-info a, .detail-text a, .footer-contact-item a,
+.quote-intro a, .quote-form-wrap a, .learn { text-decoration: underline; text-underline-offset: 4px; }
+.learn { display: block; color: var(--steel-light); padding: 1rem 0; font-weight: 600; }
+.featured-work-copy .btn { margin-top: .75rem; }
+.featured-work-image video { object-fit: contain; background: var(--ink); }
+.quote-intro { padding: 8rem 0 2rem; }
+.quick-contact { padding-top: 2rem; }
+.quote-form-wrap, .form-group, .contact-info { min-width: 0; }
+.quote-form-wrap h2 { color: var(--chalk); font-size: 2rem; margin-bottom: .6rem; }
+.quote-form-wrap a, .quote-intro a { color: var(--steel-light); }
+.quote-form-wrap a[href^="tel:"], .quote-intro a { white-space: nowrap; }
+.quote-form-wrap .form-group label { color: var(--concrete-mid); font-size: .78rem; }
+.nav-links a:not(.nav-cta, .nav-phone) { color: var(--concrete-mid); }
+.quote-form-wrap input, .quote-form-wrap select, .quote-form-wrap textarea { font-size: 1rem; }
+.quote-form-wrap input::placeholder, .quote-form-wrap textarea::placeholder { color: var(--smoke); }
+.quote-form-wrap .full { grid-column: 1/-1; }
+.quote-form-wrap input[type=checkbox] { flex: none; width: 20px; height: 20px; }
+.form-note { font-size: .88rem; }
+.btn-steel, .nav-links .nav-cta { color: var(--ink) !important; }
+.btn-steel:disabled { cursor: wait; opacity: .8; }
+@media (max-width: 1080px) {
+  .hero-visual { order: 1; }
+  .quick-contact .quote-form-wrap { order: -1; }
+  .trade-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (max-width: 960px) {
+  html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  .nav-links:not(.open) { visibility: hidden; }
+  .mobile-actions {
+    display: grid; grid-template-columns: 1.25fr 1fr;
+    position: fixed; inset: auto 0 0; z-index: 95;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--ink); box-shadow: 0 -3px 12px #00162833;
+  }
+  .mobile-actions a {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 58px; font-size: clamp(.87rem, 3.9vw, 1.05rem);
+    font-weight: 600; color: var(--chalk);
+  }
+  .mobile-actions a:last-child { background: var(--steel); color: var(--ink); }
+  body:has(.nav-links.open) .mobile-actions,
+  body:has(#quoteForm :is(input, textarea, select):focus) .mobile-actions { display: none; }
+}
+@media (max-width: 640px) {
+  .hero-inner { padding-top: 7rem; }
+  .hero h1 { font-size: clamp(2.45rem, 11vw, 3.6rem); }
+  .quote-intro { padding: 7rem 0 1.5rem; }
+  .quote-intro h1 { font-size: 2.4rem; }
+  .quote-intro::after { display: none; }
+  .quick-contact { padding-top: 1rem; }
+  .form-submit .btn { width: 100%; white-space: normal; }
+  .form-grid { gap: 1rem; }
+  .form-group select { text-overflow: ellipsis; }
+  .nav-logo-text { height: 19px; }
+  .nav-logo-img { height: 38px; }
 }
