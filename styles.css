@@ -2556,3 +2556,25 @@ html { scroll-padding-top: 106px; }
   .nav-logo-text { height: 19px; }
   .nav-logo-img { height: 38px; }
 }
+
+/* Consent remains separate from the estimate form and mobile actions. */
+#analytics-settings, #analytics-choice button {
+  font: inherit; color: inherit; cursor: pointer; background: transparent;
+  border: 0; text-decoration: underline; text-underline-offset: 3px;
+}
+#analytics-choice:not([hidden]) {
+  position: fixed; bottom: 1rem; right: 1rem; z-index: 96;
+  max-width: min(28rem, calc(100vw - 2rem)); padding: .85rem 1rem;
+  background: var(--chalk); color: var(--ink); box-shadow: 0 4px 20px #00162840;
+  display: grid; gap: .5rem; grid-template-columns: 1fr 1fr;
+  font: 400 .86rem/1.45 var(--font-body);
+}
+#analytics-choice p { grid-column: 1/-1; }
+#analytics-choice a { text-decoration: underline; }
+#analytics-choice button { border: 1px solid; font-weight: 600; min-height: 40px; text-decoration: none; }
+#analytics-choice button:hover { background: var(--ink); color: var(--chalk); }
+@media (max-width:960px) {
+  #analytics-choice:not([hidden]) { bottom: calc(66px + env(safe-area-inset-bottom)); right: .5rem; max-width: calc(100vw - 1rem); }
+}
+body:has(#quoteForm :focus) #analytics-choice:not([hidden]),
+body:has(.nav-links.open) #analytics-choice:not([hidden]) { display: none; }

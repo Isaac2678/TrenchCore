@@ -100,10 +100,68 @@ function visitSource() {
 }
 const visit = visitSource();
 
-// Only record page names and actions. Never include customer input.
-function track(event) {
+// Load GA4 only after opt-in. Keep ad features and automated form tracking off.
+const measurementId = 'G-STYS5LSXF5';
+const preferenceKey = 'tcAnalytics';
+const notice = document.querySelector('#analytics-choice');
+let analyticsEnabled = false;
+function gtag() {
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event, page: location.pathname });
+  window.dataLayer.push(arguments);
+}
+function enableAnalytics() {
+  if (analyticsEnabled || location.hostname !== 'trenchcorellc.com') return;
+  window['ga-disable-' + measurementId] = false;
+  analyticsEnabled = true;
+  gtag('consent', 'default', {
+    analytics_storage: 'granted', ad_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+  gtag('js', new Date());
+  const options = {
+    allow_google_signals: false, allow_ad_personalization_signals: false,
+    page_location: location.origin + location.pathname,
+    page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+  };
+  if (new URLSearchParams(location.search).get('utm_campaign') === 'business_profile') {
+    Object.assign(options, { campaign_source: 'google', campaign_medium: 'organic', campaign_name: 'business_profile' });
+  }
+  gtag('config', measurementId, options);
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+  document.head.append(tag);
+}
+if (notice) {
+  document.querySelector('#analytics-settings').hidden = false;
+  let choice;
+  try { choice = localStorage.getItem(preferenceKey); } catch {}
+  if (choice === 'yes') enableAnalytics();
+  if (!choice && !navigator.globalPrivacyControl) notice.hidden = false;
+  document.querySelector('#analytics-settings').addEventListener('click', () => {
+    notice.hidden = false;
+    notice.querySelector('button').focus();
+  });
+  for (const button of notice.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      notice.hidden = true;
+      try { localStorage.setItem(preferenceKey, button.value); } catch {}
+      if (button.value === 'yes') return enableAnalytics();
+      window['ga-disable-' + measurementId] = true;
+      for (const cookie of document.cookie.split(';')) {
+        const key = cookie.split('=')[0].trim();
+        if (!/^_ga($|_)/.test(key)) continue;
+        document.cookie = key + '=; Max-Age=0; Path=/; Domain=trenchcorellc.com';
+        document.cookie = key + '=; Max-Age=0; Path=/';
+      }
+      if (analyticsEnabled) location.reload();
+    });
+  }
+}
+
+// Never include form fields, email links or phone numbers in analytics.
+function track(event) {
+  if (analyticsEnabled) gtag('event', event, { send_to: measurementId });
 }
 document.querySelectorAll('a[href^="tel:"]').forEach(link => {
   link.addEventListener('click', () => track('phone_click'));
@@ -154,7 +212,7 @@ if (quoteForm) {
       const success = document.querySelector('#formSuccess');
       success.classList.add('visible');
       success.focus();
-      track('quote_accepted');
+      track('generate_lead');
     } catch {
       error.hidden = false;
       button.disabled = false;
