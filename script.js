@@ -66,7 +66,7 @@ if (navToggle && navLinks) {
   });
 }
 
-matchMedia('(max-width: 960px)').addEventListener('change', () => {
+matchMedia('(max-width: 1080px)').addEventListener('change', () => {
   if (navLinks.classList.contains('open')) closeNav();
 });
 
@@ -169,6 +169,11 @@ document.querySelectorAll('a[href^="tel:"]').forEach(link => {
 const quoteForm = document.querySelector('#quoteForm');
 if (quoteForm) {
   const fields = quoteForm.elements;
+  document.querySelectorAll('a[data-quote]').forEach(link => {
+    link.addEventListener('click', () => {
+      fields.serviceType.value = link.dataset.quote;
+    });
+  });
   const service = new URLSearchParams(location.search).get('service');
   if (service && Array.from(fields.serviceType.options).some(o => o.value === service)) {
     fields.serviceType.value = service;

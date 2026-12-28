@@ -1,0 +1,624 @@
+[
+  {
+    "city": "Boulder",
+    "trade": "Trenching & excavation",
+    "intro": "Our crew is based in Boulder. We dig utility trenches, grade yards and install drainage for homes and commercial sites, including properties with narrow access.",
+    "heading": "Getting a trench into a fenced backyard",
+    "scope": "For a new power line from the house to a studio, the shortest route may cross a patio. A longer route along a planting bed could leave the paving intact. Tell us which surfaces you want to keep so we can compare the excavation and restoration costs of both routes.",
+    "questions": [
+      [
+        "Can you get equipment through my gate?",
+        "Measure the clear opening between the posts, including any hardware. A photo of the turn just inside the gate helps us decide where compact equipment can work and where to allow for hand digging."
+      ],
+      [
+        "What if water collects near the house?",
+        "Tell us whether the water follows a downspout or spreads across the lot. We can price a drain line and grading separately. For properties near Boulder Creek or its tributaries, the city map is a useful starting point for a conversation with the city about your site."
+      ]
+    ],
+    "resource": "City of Boulder floodplain maps",
+    "url": "https://bouldercolorado.gov/maps-floodplains",
+    "prompt": "Gate width, two points to connect and any patio or planting beds to protect",
+    "services": [
+      "utility",
+      "drainage",
+      "grading"
+    ],
+    "nearby": [
+      "Lafayette",
+      "Louisville",
+      "Longmont",
+      "Superior"
+    ],
+    "photo": "00762"
+  },
+  {
+    "city": "Denver",
+    "trade": "Trenching & excavation",
+    "intro": "Need a trench for garage power, a new water line or a commercial buildout? Our Boulder-based crew serves Denver homeowners, electricians and general contractors.",
+    "heading": "Planning a utility run to an alley garage",
+    "scope": "A trench from a house to a detached garage might stay entirely in the yard. A connection from the alley could involve a second work area outside the fence. Flag the proposed connection point on your plan so the estimate separates yard excavation, pavement work and cleanup.",
+    "questions": [
+      [
+        "Can you work around my electrician’s schedule?",
+        "Send us the proposed conduit route and the dates your electrician expects to be on site. We can quote the initial excavation and a return for backfill separately so you can plan around the installation and any inspection."
+      ],
+      [
+        "How should I describe alley access?",
+        "Note whether the garage opens to the alley, where materials can be staged and whether a sidewalk or curb lies in the route. For work extending into a public way, Denver’s permitting office is the place to check the current requirements."
+      ]
+    ],
+    "resource": "Denver transportation engineering and permitting",
+    "url": "https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Transportation-and-Infrastructure/Documents/Right-of-Way-Permits/Transportation-Engineering-and-Permitting",
+    "prompt": "Garage or service location, approximate trench length, alley access and installer date",
+    "services": [
+      "utility",
+      "trenching",
+      "hardscaping"
+    ],
+    "nearby": [
+      "Lakewood",
+      "Aurora",
+      "Arvada",
+      "Westminster"
+    ],
+    "photo": "00929"
+  },
+  {
+    "city": "Longmont",
+    "trade": "Trenching & irrigation",
+    "intro": "Planning a new lawn, garden beds or a sprinkler overhaul in Longmont? We quote trenching, irrigation zones and final grading together or separately.",
+    "heading": "Installing irrigation before new sod",
+    "scope": "A sprinkler plan gets easier to price once the lawn edge, beds and hard surfaces are drawn. Mark any walkways the lines need to cross. If a new path is also planned, we can coordinate the crossing before the finish goes down.",
+    "questions": [
+      [
+        "Can existing zones stay in use?",
+        "List the zones you want to keep and the areas that are changing. For example, converting one strip of lawn to drip irrigation can be a smaller project than replacing the whole yard."
+      ],
+      [
+        "What should I send for a new development?",
+        "Include the landscape plan for your Longmont address and any notes from the site designer. The city’s landscape regulations page is a useful reference when discussing the layout."
+      ]
+    ],
+    "resource": "Longmont landscape regulations",
+    "url": "https://longmontcolorado.gov/planning-and-development-services/environmental-planning/landscape-regulations/",
+    "prompt": "Lawn and bed dimensions, existing zones and planned sod date",
+    "services": [
+      "irrigation",
+      "grading",
+      "trenching"
+    ],
+    "nearby": [
+      "Boulder",
+      "Erie",
+      "Loveland"
+    ],
+    "photo": "00716"
+  },
+  {
+    "city": "Lafayette",
+    "trade": "Irrigation & landscape grading",
+    "intro": "Our crew serves Lafayette with sprinkler repairs, drip conversions and grading for yards where turf and planting beds share the same watering zone.",
+    "heading": "Splitting a mixed sprinkler zone",
+    "scope": "If a sprinkler waters both the lawn and a row of shrubs, changing the timer changes both. We can compare moving the heads along the lawn edge with giving the beds a separate drip line. The distance back to the valves affects how much trenching the second option needs.",
+    "questions": [
+      [
+        "Will the whole lawn need to come out?",
+        "Tell us where the valve box sits in relation to the bed. A route through mulch can reduce the amount of turf we need to lift and restore."
+      ],
+      [
+        "How do I plan a lower-water yard?",
+        "Start with Lafayette’s conservation tips and sketch what you intend to keep green. We can use that sketch to price the pipe runs and controller changes."
+      ]
+    ],
+    "resource": "Lafayette water conservation tips",
+    "url": "https://www.lafayetteco.gov/652/Water-Conservation-Tips",
+    "prompt": "Valve box location, beds to convert and turf to keep",
+    "services": [
+      "irrigation",
+      "trenching",
+      "grading"
+    ],
+    "nearby": [
+      "Boulder",
+      "Erie",
+      "Louisville"
+    ],
+    "photo": "00810"
+  },
+  {
+    "city": "Louisville",
+    "trade": "Excavation & hardscaping",
+    "intro": "For Louisville patios, walkways and outdoor structures, we handle excavation, base preparation and the utility trenches that need to go in before the finish.",
+    "heading": "Preparing a patio with future power",
+    "scope": "If you want lighting or power at the far side of a patio, show us the intended connection before the base goes down. We can coordinate with your electrician and allow for the conduit crossing in the excavation plan.",
+    "questions": [
+      [
+        "Can you prepare the base for my installer?",
+        "Yes. Share the finished surface height, paver thickness and base specification from your installer. We can separate excavation, material removal and compaction in the proposal."
+      ],
+      [
+        "What if the work is part of an addition?",
+        "Include the addition plans and any access restrictions. The Louisville building department’s permit page gives you a local starting point for questions about the larger project."
+      ]
+    ],
+    "resource": "Louisville building permit information",
+    "url": "https://www.louisvilleco.gov/departments/building-safety/get-a-building-permit",
+    "prompt": "Patio dimensions, existing surface and any planned power or irrigation crossings",
+    "services": [
+      "hardscaping",
+      "utility",
+      "grading"
+    ],
+    "nearby": [
+      "Lafayette",
+      "Superior",
+      "Boulder"
+    ],
+    "photo": "00980"
+  },
+  {
+    "city": "Erie",
+    "trade": "Drainage & yard grading",
+    "intro": "We help Erie property owners trace runoff, reshape low areas and plan drainage around fences, new patios and recently finished yards.",
+    "heading": "A low strip along the side fence",
+    "scope": "A narrow strip between houses can collect water from more than one direction. Before pricing a French drain, we look at the slope along the strip and where the water could go. Sometimes a shallow change in grade is worth comparing with a buried line.",
+    "questions": [
+      [
+        "What should I document after rain?",
+        "Note where the first puddle forms and whether water remains the next morning. Photos facing both ends of the side yard are especially helpful."
+      ],
+      [
+        "What if the problem extends past my lot?",
+        "Describe where the flow crosses the property boundary. For questions involving public drainage, consult the Town of Erie stormwater team before setting the project scope."
+      ]
+    ],
+    "resource": "Town of Erie stormwater information",
+    "url": "https://www.erieco.gov/1815/Stormwater",
+    "prompt": "Length of the wet strip, fence access and how long water remains",
+    "services": [
+      "drainage",
+      "grading",
+      "hardscaping"
+    ],
+    "nearby": [
+      "Lafayette",
+      "Longmont",
+      "Broomfield"
+    ],
+    "photo": "00762"
+  },
+  {
+    "city": "Superior",
+    "trade": "Grading & irrigation",
+    "intro": "Reworking a yard in Superior? We coordinate rough grading, irrigation trenches and finish work around the parts of your landscape you want to keep.",
+    "heading": "Sequencing a landscape rebuild",
+    "scope": "If a yard needs new soil, paths and irrigation, ask for a phased estimate. The first phase can cover soil movement and main utility routes. A second can cover branch lines and final grading after the path layout is confirmed.",
+    "questions": [
+      [
+        "Can we reuse my existing controller?",
+        "Share the model and how many zones are in use. We’ll compare the planned lawn and bed zones with the equipment already there."
+      ],
+      [
+        "Where can I look for landscape ideas?",
+        "Superior’s sustainability resources can help you explore local options before we price the layout. Let us know which planting areas will use drip lines and which need sprinklers."
+      ]
+    ],
+    "resource": "Town of Superior sustainability resources",
+    "url": "https://www.superiorcolorado.gov/sustainabilityresources",
+    "prompt": "Planned paths, lawn and bed locations, controller model and timing",
+    "services": [
+      "grading",
+      "irrigation",
+      "hardscaping"
+    ],
+    "nearby": [
+      "Louisville",
+      "Boulder",
+      "Broomfield"
+    ],
+    "photo": "00980"
+  },
+  {
+    "city": "Broomfield",
+    "trade": "Utility trenching & excavation",
+    "intro": "We dig conduit and service trenches in Broomfield, including routes between commercial buildings and connections to detached garages.",
+    "heading": "Keeping a business entrance usable",
+    "scope": "For a conduit run across a commercial site, mark the entrances that need to stay clear and any alternate route around the parking area. A longer trench in landscaping may reduce the amount of pavement to remove and replace.",
+    "questions": [
+      [
+        "Can the job be priced in sections?",
+        "Send the route with each crossing identified. We can break out landscape excavation, hard surfaces and separate mobilizations to match your operating schedule."
+      ],
+      [
+        "What about the edge of the property?",
+        "If the line approaches a public sidewalk, share the plan with Broomfield’s engineering office and bring any project conditions into the estimate."
+      ]
+    ],
+    "resource": "Broomfield engineering forms and permits",
+    "url": "https://broomfield.org/218/Engineering-Forms-and-Permits",
+    "prompt": "Start and end points, parking lot crossings and entrance hours",
+    "services": [
+      "utility",
+      "trenching",
+      "grading"
+    ],
+    "nearby": [
+      "Westminster",
+      "Erie",
+      "Superior"
+    ],
+    "photo": "00929"
+  },
+  {
+    "city": "Westminster",
+    "trade": "Landscape grading & irrigation",
+    "intro": "We serve Westminster homeowners replacing lawn strips with planting beds, updating sprinklers or changing the slope around a walkway.",
+    "heading": "Converting a narrow lawn strip",
+    "scope": "A strip between a walk and a driveway can be awkward to irrigate. Show us where the spray lands and how the strip connects to the rest of the lawn. We can price a drip conversion alongside the soil work needed to keep mulch below the path.",
+    "questions": [
+      [
+        "Can you keep watering the main lawn?",
+        "We’ll look at which heads share a valve. The estimate can include moving the lawn edge heads and isolating the new planting bed."
+      ],
+      [
+        "What should I decide before requesting a quote?",
+        "Review Westminster’s neighborhood sustainability programs if you are planning a yard conversion. Then mark the areas you want to change, including any edging or pavers you plan to reuse."
+      ]
+    ],
+    "resource": "Westminster neighborhood sustainability programs",
+    "url": "https://www.westminsterco.gov/365/Neighborhood-Sustainability-Programs",
+    "prompt": "Length and width of the lawn strip, valve location and nearby paving",
+    "services": [
+      "irrigation",
+      "grading",
+      "hardscaping"
+    ],
+    "nearby": [
+      "Broomfield",
+      "Arvada",
+      "Denver"
+    ],
+    "photo": "00716"
+  },
+  {
+    "city": "Arvada",
+    "trade": "Utility trenching & grading",
+    "intro": "For water service excavation in Arvada, we coordinate with your plumber and plan around the driveway, landscaping and access to the house.",
+    "heading": "Comparing two water service routes",
+    "scope": "One route might follow the old line beneath a driveway. Another might run through a side yard. For a useful comparison, send your plumber’s proposed connection points and identify surfaces that would need to match after restoration.",
+    "questions": [
+      [
+        "Who supplies the service requirements?",
+        "Use the provider on your water bill to confirm the connection point. If you’re comparing routes, Arvada’s public mapping portal can help orient a first sketch. We’ll need the provider’s project details to finalize the route."
+      ],
+      [
+        "What if the entry point is near a retaining wall?",
+        "Include a photo showing the wall and the space between it and the building. We’ll factor working space and access for removing soil into the quote."
+      ]
+    ],
+    "resource": "City of Arvada maps and open data",
+    "url": "https://gis-arvada.opendata.arcgis.com/",
+    "prompt": "Water provider, plumber’s scope, entry point and driveway material",
+    "services": [
+      "utility",
+      "trenching",
+      "grading"
+    ],
+    "nearby": [
+      "Westminster",
+      "Lakewood",
+      "Denver"
+    ],
+    "photo": "00810"
+  },
+  {
+    "city": "Lakewood",
+    "trade": "Drainage & excavation",
+    "intro": "We assess runoff around Lakewood driveways, patios and foundations, then quote grading or drain installation based on how water moves across your lot.",
+    "heading": "Water running toward a garage",
+    "scope": "A driveway may collect runoff from a roof, a sloped lawn or both. We look at the source and the route to a potential outlet. Separating downspout work from pavement work in the estimate makes it easier to compare options.",
+    "questions": [
+      [
+        "Is a French drain the right choice for a driveway?",
+        "Water flowing over concrete behaves differently from moisture in soil. Tell us where it crosses the slab so we can consider a surface inlet or grade change alongside a buried drain."
+      ],
+      [
+        "What if the nearest inlet is on the street?",
+        "Point it out in a photo. The city’s stormwater program is a starting point for questions about public infrastructure. We’ll clarify the proposed outlet before pricing a connection."
+      ]
+    ],
+    "resource": "Lakewood stormwater management",
+    "url": "https://www.lakewoodco.gov/Local-Government/Departments/Public-Works/Stormwater-Management",
+    "prompt": "Garage threshold, direction of runoff and nearby downspouts",
+    "services": [
+      "drainage",
+      "grading",
+      "hardscaping"
+    ],
+    "nearby": [
+      "Denver",
+      "Arvada",
+      "Littleton"
+    ],
+    "photo": "00762"
+  },
+  {
+    "city": "Aurora",
+    "trade": "Irrigation & trenching",
+    "intro": "In Aurora, we install drip irrigation, adjust sprinklers and dig utility trenches for homeowners changing their landscape.",
+    "heading": "Replacing turf without losing tree irrigation",
+    "scope": "A front yard conversion can leave trees and lawn on the same old watering schedule. Mark the trees and beds you’re keeping. We can price dedicated lines for those areas and identify which lawn heads would move or come out.",
+    "questions": [
+      [
+        "Can we work from a water-wise planting plan?",
+        "Yes. Use Aurora Water’s landscaping resources as a starting point. Bring the bed boundaries and planned paths so we can estimate zone changes and pipe lengths."
+      ],
+      [
+        "How can I compare a partial conversion with a full one?",
+        "Provide two sketches using the same valve and water supply locations. We can separate the cost of the shared work from the extra branches for the larger layout."
+      ]
+    ],
+    "resource": "Aurora Water landscaping resources",
+    "url": "https://www.auroragov.org/residents/water/landscaping",
+    "prompt": "Turf to remove, trees to keep and the planned bed layout",
+    "services": [
+      "irrigation",
+      "trenching",
+      "hardscaping"
+    ],
+    "nearby": [
+      "Denver",
+      "Brighton",
+      "Castle Rock"
+    ],
+    "photo": "00716"
+  },
+  {
+    "city": "Thornton",
+    "trade": "Sprinkler installation & grading",
+    "intro": "We help Thornton homeowners sort out dry patches, overspray and uneven coverage before committing to a new sprinkler system.",
+    "heading": "When one zone leaves both puddles and dry spots",
+    "scope": "A longer run time can make a low spot wetter while the far edge stays dry. Show us which heads operate together and where water gathers. We can compare changes to coverage with grading the affected strip.",
+    "questions": [
+      [
+        "Would a new controller solve it?",
+        "A controller can change schedules, but it cannot change where a head is aimed. Bring your controller model and current schedule, along with a description of what you see during a cycle."
+      ],
+      [
+        "Can I add drip irrigation to an existing system?",
+        "We’ll check whether there is room for another zone and how the new line could reach the beds. Thornton’s controller guide can help you identify your current settings."
+      ]
+    ],
+    "resource": "Thornton irrigation controller guide (PDF)",
+    "url": "https://www.thorntonwater.com/wp-content/uploads/2020/03/irrigation-controller-factsheet.pdf#page=1",
+    "prompt": "Controller model, number of zones and areas with poor coverage",
+    "services": [
+      "irrigation",
+      "grading",
+      "drainage"
+    ],
+    "nearby": [
+      "Westminster",
+      "Brighton",
+      "Broomfield"
+    ],
+    "photo": "00810"
+  },
+  {
+    "city": "Brighton",
+    "trade": "Utility trenching & excavation",
+    "intro": "We dig trenches for power, water and data runs to shops, outbuildings and commercial sites in Brighton.",
+    "heading": "Pricing a long run to a workshop",
+    "scope": "Divide the route into open ground, gravel and paved crossings. A single length can hide a lot of restoration work. If you’re planning both power and data, share the requirements from each installer so we can allow for the right number of runs.",
+    "questions": [
+      [
+        "Is a straight line always cheaper?",
+        "A route around a concrete apron may add distance while reducing demolition. We can compare routes if you mark the ends and the width of each crossing."
+      ],
+      [
+        "What if the connection starts near a public road?",
+        "Include the road name and proposed connection point. Brighton’s road construction and inspection page is a local contact for questions about the street portion."
+      ]
+    ],
+    "resource": "Brighton road construction and inspections",
+    "url": "https://www.brightonco.gov/288/Road-Construction-Inspections",
+    "prompt": "Distance to the shop, surface lengths and utility types",
+    "services": [
+      "utility",
+      "trenching",
+      "grading"
+    ],
+    "nearby": [
+      "Thornton",
+      "Denver",
+      "Aurora"
+    ],
+    "photo": "00929"
+  },
+  {
+    "city": "Littleton",
+    "trade": "Yard drainage & grading",
+    "intro": "Our crew serves Littleton homes with downspout drainage, grading and excavation around patios and walkout entrances.",
+    "heading": "Protecting a low patio entrance",
+    "scope": "For water collecting beside a walkout door, the important measurements are the height of the threshold, the patio edge and the surrounding soil. We can compare intercepting uphill runoff with rebuilding a section of the patio edge.",
+    "questions": [
+      [
+        "Which photos help with a walkout estimate?",
+        "Take one view from the yard toward the door and another from the door looking out. Include the nearest downspout, steps and retaining walls."
+      ],
+      [
+        "What if my property is near a creek?",
+        "Littleton publishes floodplain maps. If your lot appears close to a mapped boundary, bring that information to the site discussion before settling on an outlet."
+      ]
+    ],
+    "resource": "Littleton floodplain maps",
+    "url": "https://www.littletonco.gov/Government/Departments/Public-Works/Flood-Information/Floodplain-Maps",
+    "prompt": "Walkout location, patio dimensions and where water enters",
+    "services": [
+      "drainage",
+      "grading",
+      "hardscaping"
+    ],
+    "nearby": [
+      "Lakewood",
+      "Denver",
+      "Castle Rock"
+    ],
+    "photo": "00980"
+  },
+  {
+    "city": "Castle Rock",
+    "trade": "Grading & sprinkler installation",
+    "intro": "We prepare Castle Rock yards for irrigation, planting beds and outdoor living areas, from first soil movement to finish grading.",
+    "heading": "Turning rough grade into a usable backyard",
+    "scope": "On a new lot, a patio, steps and lawn may all need different elevations. Start with the height at the back door and the footprint of the patio. We can plan soil movement and irrigation crossings before the permanent edges go in.",
+    "questions": [
+      [
+        "What should I bring from the builder?",
+        "A grading plan, utility layout and notes about any existing drainage paths help us separate the builder’s work from the finish work you want quoted."
+      ],
+      [
+        "Can you price from a landscape plan?",
+        "Yes. Include the current plan and any review notes. If you’re still deciding where to place beds, the demonstration garden at CSU Extension in Castle Rock is a source of planting ideas."
+      ]
+    ],
+    "resource": "Castle Rock demonstration garden at CSU Extension",
+    "url": "https://plantselect.org/garden/colorado-state-university-extension-douglas-county-castle-rock/",
+    "prompt": "Rough lot size, patio outline and any builder grading plan",
+    "services": [
+      "grading",
+      "irrigation",
+      "hardscaping"
+    ],
+    "nearby": [
+      "Littleton",
+      "Aurora",
+      "Colorado Springs"
+    ],
+    "photo": "00980"
+  },
+  {
+    "city": "Fort Collins",
+    "trade": "Drainage & utility trenching",
+    "intro": "We serve Fort Collins properties with drainage improvements and trenching for irrigation, detached garages and backyard workspaces.",
+    "heading": "Separating a sprinkler leak from runoff",
+    "scope": "If a lawn stays wet in dry weather, note which days the irrigation runs and whether the patch changes after rain. That history helps us decide whether to start with the irrigation layout, a low spot in the yard or both.",
+    "questions": [
+      [
+        "Can you quote drainage before a new lawn goes in?",
+        "Yes. Share your planned lawn boundaries and the direction water currently travels. A drain route can affect the order of grading, irrigation and sod work."
+      ],
+      [
+        "Who should I contact about a utility issue?",
+        "For questions about a municipal service, start with Fort Collins Utilities. If you have a work order or a sketch of the private portion, include those details when you call."
+      ]
+    ],
+    "resource": "Fort Collins Utilities",
+    "url": "https://www.fortcollins.gov/Services/Utilities",
+    "prompt": "Location of the wet patch, watering days and any upcoming landscape work",
+    "services": [
+      "drainage",
+      "irrigation",
+      "utility"
+    ],
+    "nearby": [
+      "Loveland",
+      "Longmont",
+      "Boulder"
+    ],
+    "photo": "00762"
+  },
+  {
+    "city": "Loveland",
+    "trade": "Trenching & water line excavation",
+    "intro": "For Loveland homes and shops, we quote excavation for water service work, irrigation supply routes and utility extensions.",
+    "heading": "Bringing water to a garden or detached shop",
+    "scope": "A seasonal garden connection and a building supply line can have very different scopes. Let us know how you plan to use the water and who will handle the plumbing. We can then price the trench and surface repair around the proposed route.",
+    "questions": [
+      [
+        "Does the estimate include removing extra soil?",
+        "Tell us if the excavated material can stay on site. The space for stockpiling and the distance to a loading area can affect hauling costs."
+      ],
+      [
+        "What if I’m changing an existing water service?",
+        "Check the provider on your bill first. If you’re near Loveland and unsure whether Little Thompson serves your lot, compare your address with the district map. Share the provider’s instructions and your plumber’s plan when requesting a quote."
+      ]
+    ],
+    "resource": "Little Thompson Water District service area",
+    "url": "https://www.littlethompsonwd.gov/our-service-area",
+    "prompt": "Water use, location of the supply, distance and room for soil storage",
+    "services": [
+      "utility",
+      "irrigation",
+      "trenching"
+    ],
+    "nearby": [
+      "Fort Collins",
+      "Longmont",
+      "Erie"
+    ],
+    "photo": "00810"
+  },
+  {
+    "city": "Colorado Springs",
+    "trade": "Trenching & excavation",
+    "intro": "We coordinate utility trenches and backfill for Colorado Springs contractors and homeowners planning electrical, gas, water or fiber work.",
+    "heading": "Scheduling several trades on one site",
+    "scope": "A remodel might need a new electrical feed and changes to an irrigation line in the same side yard. Send both layouts so we can identify crossings and the order of work. That gives each installer a clear window before the surface is restored.",
+    "questions": [
+      [
+        "Can you estimate from a utility plan?",
+        "Yes. Include the revision date and mark the portion you want excavated. Flag any existing private lines the installers have identified and any areas where equipment access is limited."
+      ],
+      [
+        "Where can I find local utility locating information?",
+        "Colorado Springs Utilities publishes a guide to its 811 process. Share any existing locate information when you call so we can discuss what still needs to be coordinated."
+      ]
+    ],
+    "resource": "Colorado Springs Utilities 811 information",
+    "url": "https://www.csu.org/811",
+    "prompt": "Plan revision, utilities involved and access dates for each trade",
+    "services": [
+      "trenching",
+      "utility",
+      "grading"
+    ],
+    "nearby": [
+      "Black Forest",
+      "Castle Rock",
+      "Littleton"
+    ],
+    "photo": "00929"
+  },
+  {
+    "city": "Black Forest",
+    "trade": "Utility trenching & grading",
+    "intro": "Planning a power run to a barn or a water line to an outbuilding in Black Forest? We quote excavation, driveway crossings and restoration for rural sites.",
+    "heading": "Routing a trench around trees and a long drive",
+    "scope": "Mark the buildings, the tree groups you want to avoid and any gates along the drive. A sketch with two route options lets us compare extra trench length against crossing the drive twice or working through a narrow gap.",
+    "questions": [
+      [
+        "What information helps price a gravel crossing?",
+        "Include the width of the drive and whether vehicles need access during the work. Let us know if you want existing gravel set aside or fresh material included for the finish."
+      ],
+      [
+        "What if the route reaches a county road?",
+        "Identify where the proposed trench meets the road. El Paso County publishes a right-of-way FAQ that can help you prepare questions for the county before scheduling."
+      ]
+    ],
+    "resource": "El Paso County right-of-way FAQ (PDF)",
+    "url": "https://epc-assets.elpasoco.com/wp-content/uploads/sites/13/ENGINEERING/construction-services/docs/epc-row-faq-jul-2025.pdf#page=3",
+    "prompt": "Distance between buildings, driveway width and trees to work around",
+    "services": [
+      "utility",
+      "trenching",
+      "grading"
+    ],
+    "nearby": [
+      "Colorado Springs",
+      "Castle Rock",
+      "Aurora"
+    ],
+    "photo": "00894"
+  }
+]

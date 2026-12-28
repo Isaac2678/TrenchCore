@@ -2264,7 +2264,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: 0em; }
 
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .nav-links {
     position: fixed;
     top: 0; right: 0;
@@ -2524,7 +2524,7 @@ html { scroll-padding-top: 106px; }
   .quick-contact .quote-form-wrap { order: -1; }
   .trade-grid { grid-template-columns: 1fr; gap: 2rem; }
 }
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
   .nav-links:not(.open) { visibility: hidden; }
@@ -2578,3 +2578,56 @@ html { scroll-padding-top: 106px; }
 }
 body:has(#quoteForm :focus) #analytics-choice:not([hidden]),
 body:has(.nav-links.open) #analytics-choice:not([hidden]) { display: none; }
+
+/* Service-area directory and city estimates */
+.city-inline, .area-path a, .area-near a, .area-services a {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.city-inline:hover, .area-near a:hover, .area-services a:hover { text-decoration-thickness: 2px; }
+.area-directory, .area-content { padding-block: clamp(3rem, 6vw, 5.5rem); }
+.area-directory > p { margin-top: 2rem; }
+.markets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 2rem 0; }
+.market { display: flex; align-items: center; background: var(--ink); color: var(--chalk); }
+.market img { width: 36%; height: 11rem; object-fit: cover; }
+.market div { padding: 1.2rem; }
+.market h3 { color: var(--steel-light); margin-bottom: .5rem; font-size: 2rem; }
+.market:hover h3 { text-decoration: underline; }
+.area-hero { padding-block: clamp(8rem, 12vw, 11rem) clamp(3rem, 6vw, 5rem); }
+.area-split, .area-content {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem); align-items: center;
+}
+.area-path { color: var(--steel-light); font-size: .9rem; margin-bottom: 1.6rem; }
+.area-hero h1 { font-size: clamp(2.55rem, 5.3vw, 4.7rem); line-height: 1; text-wrap: balance; }
+.area-hero .hero-actions { gap: .75rem; margin-top: 1.75rem; }
+.area-hero .btn { padding-inline: 1.35rem; justify-content: center; }
+.area-hero .area-hours { font-size: .86rem; margin-top: .85rem; }
+.area-hero figure { position: relative; border-bottom: 4px solid var(--steel); }
+.area-hero img { width: 100%; height: auto; aspect-ratio: 5/4; object-fit: cover; display: block; }
+.area-hero figcaption { position: absolute; bottom: 0; background: var(--ink); color: var(--chalk); padding: .8rem 1rem; font-size: .9rem; }
+.area-content { align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.area-guide h2 { font-size: clamp(2rem, 3.1vw, 3rem); }
+.area-guide h3 { margin-top: 2rem; font-size: 1.5rem; }
+.area-guide p { margin: .85rem 0 1rem; line-height: 1.7; color: var(--ink-text-mid); }
+.area-services { margin-top: .8rem; border-top: 1px solid var(--concrete-dark); }
+.area-services li { display: flex; justify-content: space-between; align-items: center; gap: .75rem; border-bottom: 1px solid var(--concrete-dark); }
+.area-services a { font-weight: 600; padding-block: .8rem; }
+.area-services a:last-child { flex: none; font-size: .88rem; }
+.area-near { display: flex; gap: .8rem 1.6rem; flex-wrap: wrap; padding-bottom: 3.5rem; }
+@media (min-width: 1081px) and (max-width: 1220px) {
+  .nav-links { gap: 1.25rem; }
+}
+@media (max-width: 1050px) {
+  .area-content { grid-template-columns: minmax(0,1fr); }
+  .area-hero .btn { width: 100%; }
+}
+@media (max-width: 800px) {
+  .area-split, .markets { grid-template-columns: minmax(0, 1fr); }
+  .area-hero { padding-top: 7rem; }
+  .area-hero img { aspect-ratio: 16/9; }
+  .area-hero::after { display: none; }
+  .market img { height: 10rem; }
+  .market div { padding: 1rem; font-size: .9rem; }
+  .area-path { margin-bottom: 1rem; font-size: .8rem; }
+}
